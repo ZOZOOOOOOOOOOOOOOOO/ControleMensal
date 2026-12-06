@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu Orçamento</title>
+<meta name="description" content="Dashboard de orçamento mensal: entradas, gastos fixos, investimento e quanto você pode gastar.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div><h1>Meu Orçamento</h1><p class="sub" id="sub"></p><p class="sync" id="sync"></p></div>
+    </div>
+    <section class="greet" id="greet">
+      <svg id="gsvg" viewBox="0 0 700 140" role="img" aria-label="Saudação">
+        <defs>
+          <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--text);stop-opacity:.98"/><stop offset=".55" style="stop-color:var(--text);stop-opacity:.65"/><stop offset="1" style="stop-color:var(--text);stop-opacity:.4"/></linearGradient>
+          <mask id="gm" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect id="gmr" class="gmr" x="0" y="0" width="700" height="140" fill="#fff"/></mask>
+        </defs>
+        <g mask="url(#gm)"><text id="gtxt" class="gt" x="10" y="95"></text></g>
+      </svg>
+    </section>
+    <button class="switch" id="theme" aria-label="Alternar tema" aria-pressed="false">
+      <i class="knob"></i>
+      <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></svg>
+    </button>
+  </header>
+
+  <section class="card months">
+    <div class="yr">
+      <button class="icon-btn" id="prev" aria-label="Ano anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <strong id="year"></strong>
+      <button class="icon-btn" id="next" aria-label="Próximo ano"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="mstrip" id="mstrip"></div>
+    <button class="pill" id="today">Hoje</button>
+  </section>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card">
+        <h2><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 12l6 6 6-6"/></svg></span>Entradas</h2>
+        <div class="field">
+          <label for="renda">Valor Mensal</label>
+          <div class="input"><span>R$</span><input id="renda" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00"></div>
+        </div>
+        <div class="field">
+          <label for="extra">Valor adicional deste mês</label>
+          <div class="input"><span>R$</span><input id="extra" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Gastos fixos</h2>
+        <div class="field">
+          <label for="fixos">Total de gastos fixos</label>
+          <div class="input"><span>R$</span><input id="fixos" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>Investir</h2>
+        <div class="field">
+          <label for="invest">Valor para investir</label>
+          <div class="input"><span>R$</span><input id="invest" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00"></div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <p class="hint">Atalhos: percentual sobre o total de entradas</p>
+      </section>
+    </div>
+
+    <div class="col result-col">
+      <section class="card result">
+        <p class="label">Disponível para gastar no mês</p>
+        <p class="big" id="livre">R$ 0,00</p>
+        <div class="bar"><i id="bFix" style="background:var(--c1)"></i><i id="bInv" style="background:var(--c2)"></i><i id="bFree" style="background:var(--c3)"></i></div>
+        <div class="stats">
+          <div class="stat"><b id="semana">R$ 0,00</b><small>por semana</small></div>
+          <div class="stat"><b id="dia">R$ 0,00</b><small>por dia</small></div>
+        </div>
+        <div class="alert" id="alert">Gastos fixos e investimento passam do que você recebe. Ajuste os valores.</div>
+        <div class="rows">
+          <div class="row"><div>Total de entradas</div><span id="lEnt">R$ 0,00</span></div>
+          <div class="row"><div><span class="dot" style="background:var(--c1)"></span>Gastos fixos <em id="pFix"></em></div><span id="lFix">R$ 0,00</span></div>
+          <div class="row"><div><span class="dot" style="background:var(--c2)"></span>Investimento <em id="pInv"></em></div><span id="lInv">R$ 0,00</span></div>
+          <div class="row"><div><span class="dot" style="background:var(--c3)"></span>Livre para gastar <em id="pLiv"></em></div><b id="lLiv">R$ 0,00</b></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span>Visão do ano<span class="ytot" id="ytot"></span></h2>
+        <div class="ybars" id="ybars"></div>
+      </section>
+    </div>
+  </div>
+  <div class="foot">Seus dados ficam salvos apenas neste navegador.</div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
