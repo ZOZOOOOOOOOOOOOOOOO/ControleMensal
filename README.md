@@ -63,3 +63,14 @@ O site já é instalável: tem ícone (`icons/`), `manifest.webmanifest` e `sw.j
   1. https://safebrowsing.google.com/safebrowsing/report_error/ → informe o endereço do site.
   2. Se tiver domínio próprio, cadastre-o no Google Search Console → **Segurança e ações manuais → Problemas de segurança** → **Solicitar revisão**.
   3. Domínio próprio (ex.: `.com.br`) em vez de `*.vercel.app` / `*.netlify.app` reduz muito esse tipo de alarme falso em páginas de login.
+
+## Ícone, tema e cores
+
+- **Ícone** (`favicon.svg`, `icons/*`): fundo preto com um anel nas cores do app (fixos, investimento e livre).
+  Para refazer os PNGs, edite o SVG e exporte nos tamanhos 32, 48, 180 (apple-touch-icon), 192 e 512.
+  Depois de trocar o ícone, aumente a versão de `CACHE` em `sw.js` para os aparelhos pegarem o novo.
+  No iPhone o ícone da tela de início só atualiza removendo o atalho e adicionando de novo.
+- **Configurações** (engrenagem no topo): tema Claro / Escuro / Auto e cor Verde, Azul, Roxo, Rosa, Laranja, Turquesa ou Grafite.
+  A escolha fica salva no aparelho (`localStorage`, chaves `__theme` e `__accent`) e é aplicada por `js/theme.js` antes da tela aparecer.
+- Para criar uma cor nova: adicione uma linha `:root[data-accent="nome"]{...}` no fim de `css/style.css`,
+  um botão `.sw[data-a="nome"]` em `index.html` e o par de cores em `PAL` dentro de `js/theme.js`.

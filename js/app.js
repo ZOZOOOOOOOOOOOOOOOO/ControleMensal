@@ -35,8 +35,8 @@
   }
   function applyRemote(d){
     var r;try{r=JSON.parse(d.json)}catch(e){return}
-    var th=store.__theme;applying=true;
-    store=r;if(th)store.__theme=th;store.__t=d.t;lastJson=snap();
+    var th=store.__theme,ac=store.__accent;applying=true;
+    store=r;if(th)store.__theme=th;if(ac)store.__accent=ac;store.__t=d.t;lastJson=snap();
     load();applying=false;setSync('ok');
   }
   function fetchRemote(){
@@ -83,16 +83,25 @@
     })();
   }
   function wipe(){
-    var th=store.__theme;
-    try{localStorage.setItem(KEY,JSON.stringify(th?{__theme:th}:{}))}catch(e){}
+    var keep={};if(store.__theme)keep.__theme=store.__theme;if(store.__accent)keep.__accent=store.__accent;
+    try{localStorage.setItem(KEY,JSON.stringify(keep))}catch(e){}
   }
+  // Garante que a sessão local some mesmo se a rede estiver lenta (evita voltar logado ao abrir o login)
+  function dropSession(){
+    try{Object.keys(localStorage).forEach(function(k){if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k)})}catch(e){}
+  }
+  function within(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(r,ms)})])}
+  var leaving=false;
   function logout(){
+    if(leaving)return;leaving=true;
+    [$('logout'),$('setLogout')].forEach(function(b){if(b){b.classList.add('busy');b.setAttribute('aria-busy','true')}});
     clearTimeout(pushT);clearTimeout(initT);
     var flush=(remote&&ready&&lastJson)?remote.set({json:lastJson,t:store.__t}).catch(function(){}):Promise.resolve();
-    return flush.then(function(){
+    // não deixa uma rede lenta travar o botão: espera no máximo ~2,5s para salvar e ~3s para sair
+    return within(flush,2500).then(function(){
       wipe();
-      return sb.auth.signOut().catch(function(){});
-    }).then(function(){location.replace('login.html')});
+      return within(sb.auth.signOut().catch(function(){}),3000);
+    }).then(function(){dropSession();location.replace('login.html')});
   }
   function num(v){var n=parseFloat(v);return isFinite(n)&&n>0?n:0}
   function shift(k,n){var p=k.split('-'),d=new Date(+p[0],+p[1]-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
@@ -194,11 +203,6 @@
   $('next').addEventListener('click',function(){if(+cur.split('-')[0]>=+todayKey.split('-')[0])return;cur=shift(cur,12);load()});
   $('today').addEventListener('click',function(){cur=todayKey;load()});
 
-  function isDark(){
-    var t=document.documentElement.getAttribute('data-theme');
-    return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function label(){$('theme').setAttribute('aria-pressed',String(isDark()))}
   function greet(name){
     var h=new Date().getHours();
     var p=h>=5&&h<12?['Bom dia','Manhã']:h>=12&&h<18?['Boa tarde','Tarde']:['Boa noite','Noite'];
@@ -213,13 +217,56 @@
     function run(){try{go()}catch(e){}}
     if(document.fonts&&document.fonts.load){document.fonts.load('64px "Homemade Apple"').then(run,run)}else{run()}
   }
-  $('theme').addEventListener('click',function(){
-    var t=isDark()?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    store.__theme=t;save();label();
-  });
-  document.documentElement.setAttribute('data-theme',store.__theme||'dark');
-  label();load();
+  /* ---------- toque confiável (celular) ----------
+     Com o teclado aberto, o primeiro toque num botão só fecha o teclado: a tela se mexe e o "click" se perde.
+     Aqui o botão captura o ponteiro, fecha o teclado já no toque e dispara ao soltar. */
+  function tap(el,fn){
+    if(!el)return;
+    var armed=false,last=0;
+    function fire(e){var n=Date.now();if(n-last<600)return;last=n;fn(e)}
+    el.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      armed=true;
+      var a=document.activeElement;if(a&&a!==el&&a!==document.body&&a.blur)a.blur();
+      try{el.setPointerCapture(e.pointerId)}catch(_){}
+    });
+    el.addEventListener('pointerup',function(e){
+      if(!armed)return;armed=false;
+      try{el.releasePointerCapture(e.pointerId)}catch(_){}
+      if(e.pointerType==='mouse'){var t=document.elementFromPoint(e.clientX,e.clientY);if(!t||!el.contains(t))return}
+      fire(e);
+    });
+    el.addEventListener('pointercancel',function(){armed=false});
+    el.addEventListener('click',function(e){fire(e)}); // teclado / leitores de tela / navegadores sem pointer events
+  }
+
+  /* ---------- configurações: tema e cor ---------- */
+  var lastFocus=null,openedAt=0;
+  function curTheme(){return store.__theme||'dark'}
+  function curAccent(){return store.__accent||'verde'}
+  function syncSettings(){
+    var t=curTheme(),a=curAccent();
+    document.querySelectorAll('#themeSeg [data-t]').forEach(function(b){b.setAttribute('aria-checked',String(b.getAttribute('data-t')===t));b.classList.toggle('on',b.getAttribute('data-t')===t)});
+    document.querySelectorAll('#swatches [data-a]').forEach(function(b){b.setAttribute('aria-checked',String(b.getAttribute('data-a')===a))});
+  }
+  function setPref(k,v){store[k]=v;save();if(window.applyTheme)window.applyTheme();syncSettings()}
+  function openSettings(){
+    lastFocus=document.activeElement;openedAt=Date.now();syncSettings();
+    $('setModal').hidden=false;document.documentElement.classList.add('modal-open');
+    setTimeout(function(){var c=document.querySelector('#themeSeg [aria-checked=true]')||$('setClose');c.focus({preventScroll:true})},30);
+  }
+  function closeSettings(){
+    $('setModal').hidden=true;document.documentElement.classList.remove('modal-open');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+  }
+  document.querySelectorAll('#themeSeg [data-t]').forEach(function(b){tap(b,function(){setPref('__theme',b.getAttribute('data-t'))})});
+  document.querySelectorAll('#swatches [data-a]').forEach(function(b){tap(b,function(){setPref('__accent',b.getAttribute('data-a'))})});
+  tap($('settingsBtn'),openSettings);
+  tap($('setClose'),closeSettings);
+  $('setBack').addEventListener('click',function(){if(Date.now()-openedAt>400)closeSettings()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('setModal').hidden)closeSettings()});
+  if(window.applyTheme)window.applyTheme();
+  load();
 
   /* ---------- alterar nome (clique na saudação) ---------- */
   var userName='';
@@ -250,7 +297,7 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('nameModal').hidden)closeName()});
 
   /* ---------- login (Supabase) ---------- */
-  $('logout').addEventListener('click',function(){logout()});
+  tap($('logout'),logout);tap($('setLogout'),logout);
   function toLogin(){location.replace('login.html')}
   if(!window.sb){toLogin();return}
   sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){wipe();toLogin()}});
@@ -261,7 +308,7 @@
     var u=s.user,md=u.user_metadata||{};
     var nm=String(md.name||md.full_name||(u.email||'').split('@')[0]||'').trim();
     nm=nm?nm.charAt(0).toUpperCase()+nm.slice(1):'';
-    $('logout').title=u.email?('Sair ('+u.email+')'):'Sair';
+    $('logout').title=u.email?('Sair ('+u.email+')'):'Sair';$('setEmail').textContent=u.email||'';
     userName=nm;$('greet').setAttribute('data-ready','1');greet(nm);initSync(s);
   },toLogin);
 })();
