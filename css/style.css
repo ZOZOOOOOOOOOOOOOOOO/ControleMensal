@@ -38,6 +38,7 @@ header .hright{justify-self:end;display:flex;align-items:center;gap:14px}
 .icon-btn.busy svg{animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.icon-btn.busy svg{animation:none}}
+html.auth-pending{background:#000}
 html.auth-pending body{visibility:hidden}
 .brand{display:flex;align-items:center;gap:14px}
 .logo{width:48px;height:48px;border-radius:17px;background:var(--accent);color:var(--onaccent);display:grid;place-items:center}
