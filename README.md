@@ -71,6 +71,7 @@ O site já é instalável: tem ícone (`icons/`), `manifest.webmanifest` e `sw.j
   Depois de trocar o ícone, troque `?v=2` por `?v=3` nos links do `<head>` e no `manifest.webmanifest` e aumente `CACHE` em `sw.js`.
   O app procura versão nova sozinho ao abrir e recarrega.
   No iPhone o ícone da tela de início só atualiza removendo o atalho e adicionando de novo.
+- A tela de **login é sempre preta**; o tema e a cor só valem depois de entrar.
 - **Configurações** (engrenagem no topo): tema Claro / Escuro / Auto e cor Verde, Grafite, Areia, Terracota, Marinho ou Oliva.
   A escolha fica salva no aparelho (`localStorage`, chaves `__theme` e `__accent`) e é aplicada por `js/theme.js` antes da tela aparecer.
 - Para criar uma cor nova: copie um bloco `:root[data-accent="nome"][data-theme="dark"]` e o `light` correspondente em `css/style.css`,

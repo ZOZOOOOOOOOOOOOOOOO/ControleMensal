@@ -3,17 +3,6 @@
   function $(id){return document.getElementById(id)}
   var root=document.documentElement;
 
-  /* ---------- tema (mesma chave do app) ---------- */
-  function readStore(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
-  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches}
-  function label(){$('theme').setAttribute('aria-pressed',String(isDark()))}
-  $('theme').addEventListener('click',function(){
-    var t=isDark()?'light':'dark';root.setAttribute('data-theme',t);
-    var s=readStore();s.__theme=t;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
-    label();
-  });
-  label();
-
   /* ---------- assinatura animada ---------- */
   (function(){
     var t=$('gtxt');
