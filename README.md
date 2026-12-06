@@ -1,8 +1,43 @@
 # Meu Orçamento
 
-Site estático (HTML + CSS + JS), sem build e sem servidor.
+Site estático (HTML + CSS + JS), sem build e sem servidor próprio.
+Login e sincronização entre aparelhos via **Supabase**.
 
-Publicar: arraste esta pasta (com `index.html` na raiz) para a Vercel, Netlify ou Cloudflare Pages.
-Configuração: Framework "Other", sem comando de build, diretório de saída = raiz.
+## 1. Criar o projeto no Supabase
 
-Os dados ficam salvos no navegador (localStorage) de cada aparelho.
+1. Crie um projeto em https://supabase.com.
+2. Abra **SQL Editor → New query**, cole o conteúdo de `supabase/schema.sql` e clique em **Run**.
+   (cria a tabela `orcamento`, as regras de segurança por usuário e ativa o tempo real)
+3. Em **Project Settings → API**, copie a **Project URL** e a chave **anon / publishable**.
+4. Cole os dois valores em `js/config.js`.
+   A chave `anon` é pública por design; quem protege os dados é o RLS criado no passo 2.
+   **Nunca** coloque a `service_role` aqui.
+
+## 2. Configurar o login (Authentication)
+
+- **Authentication → Providers → Email**: deixe habilitado.
+  - Para uso pessoal, você pode desligar **Confirm email** e entrar direto após criar a conta.
+  - Se deixar ligado, o link de confirmação leva de volta para `login.html`.
+- **Authentication → URL Configuration**:
+  - **Site URL**: o endereço publicado do site (ex.: `https://seu-site.vercel.app`).
+  - **Redirect URLs**: adicione `https://seu-site.vercel.app/login.html`
+    (e `http://localhost:5500/login.html` se testar localmente).
+  - Sem isso, os links de confirmação e de "Esqueci minha senha" não voltam para o site.
+
+## 3. Publicar
+
+Arraste esta pasta (com `index.html` na raiz) para a Vercel, Netlify ou Cloudflare Pages.
+Framework "Other", sem comando de build, diretório de saída = raiz.
+
+Para testar local: `npx serve .` (ou a extensão Live Server do VS Code).
+Não abra os arquivos direto com `file://`, o login não funciona assim.
+
+## Como funciona
+
+- `login.html`: entrar, criar conta, recuperar senha.
+- `index.html`: exige login; sem sessão, redireciona para `login.html`.
+- Os dados continuam salvos no navegador e são enviados ao Supabase a cada edição.
+  Mudanças feitas em outro aparelho aparecem na hora (Realtime).
+- Os dados que já estavam salvos neste navegador são enviados para a conta no primeiro login.
+- Ao sair, os dados locais são apagados do aparelho (o tema é mantido), para que outra pessoa
+  que entre no mesmo navegador não veja os seus números.
