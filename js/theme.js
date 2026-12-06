@@ -3,8 +3,7 @@
 (function(){
   var KEY='orcamento_v2';
   // [cor da barra de status no escuro, no claro]
-  var PAL={verde:['#0a190c','#e6f1da'],azul:['#0a0f1a','#d6e1f0'],roxo:['#110a1a','#e4d6f0'],rosa:['#1a0a10','#f0d6e0'],
-           laranja:['#1a0f0a','#f0e2d6'],turquesa:['#0a161a','#d6eff0'],grafite:['#111112','#e2e2e4']};
+  var PAL={verde:['#0a190c','#e6f1da'],grafite:['#050506','#f7f7f9'],areia:['#0f0c08','#f8f3e9'],terracota:['#0f0806','#f8ece4'],marinho:['#05080e','#f1f3f7'],oliva:['#0b0c06','#f4f3e3']};
   var root=document.documentElement,mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
   function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
   function apply(){

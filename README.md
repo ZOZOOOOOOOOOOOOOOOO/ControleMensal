@@ -68,9 +68,10 @@ O site já é instalável: tem ícone (`icons/`), `manifest.webmanifest` e `sw.j
 
 - **Ícone** (`favicon.svg`, `icons/*`): fundo preto com um anel nas cores do app (fixos, investimento e livre).
   Para refazer os PNGs, edite o SVG e exporte nos tamanhos 32, 48, 180 (apple-touch-icon), 192 e 512.
-  Depois de trocar o ícone, aumente a versão de `CACHE` em `sw.js` para os aparelhos pegarem o novo.
+  Depois de trocar o ícone, troque `?v=2` por `?v=3` nos links do `<head>` e no `manifest.webmanifest` e aumente `CACHE` em `sw.js`.
+  O app procura versão nova sozinho ao abrir e recarrega.
   No iPhone o ícone da tela de início só atualiza removendo o atalho e adicionando de novo.
-- **Configurações** (engrenagem no topo): tema Claro / Escuro / Auto e cor Verde, Azul, Roxo, Rosa, Laranja, Turquesa ou Grafite.
+- **Configurações** (engrenagem no topo): tema Claro / Escuro / Auto e cor Verde, Grafite, Areia, Terracota, Marinho ou Oliva.
   A escolha fica salva no aparelho (`localStorage`, chaves `__theme` e `__accent`) e é aplicada por `js/theme.js` antes da tela aparecer.
-- Para criar uma cor nova: adicione uma linha `:root[data-accent="nome"]{...}` no fim de `css/style.css`,
-  um botão `.sw[data-a="nome"]` em `index.html` e o par de cores em `PAL` dentro de `js/theme.js`.
+- Para criar uma cor nova: copie um bloco `:root[data-accent="nome"][data-theme="dark"]` e o `light` correspondente em `css/style.css`,
+  um botão `.sw[data-a="nome"]` em `index.html` (mais a cor da amostra em `.sw[data-a=...]`) e o par de cores em `PAL` dentro de `js/theme.js`.

@@ -1,10 +1,10 @@
 // Service worker do Meu Orçamento: permite instalar o app e abrir sem internet.
 // Estratégia: rede primeiro (sempre a versão mais nova), cache como reserva offline.
-var CACHE='orcamento-shell-v4';
+var CACHE='orcamento-shell-v6';
 var SHELL=['./','index.html','login.html','manifest.webmanifest','css/style.css','css/login.css',
   'js/app.js','js/login.js','js/supabase.js','js/config.js','js/pwa.js','js/theme.js',
   'fonts/homemade-apple-latin-400-normal.woff2','fonts/homemade-apple-latin-400-normal.woff',
-  'favicon.svg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
+  'favicon.svg','icons/favicon-32.png','icons/favicon-48.png','icons/icon-maskable-512.png','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 var CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@';
 
 self.addEventListener('install',function(e){

@@ -8,11 +8,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meu Orçamento</title>
 <meta name="description" content="Dashboard de orçamento mensal: entradas, gastos fixos, investimento e quanto você pode gastar.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/favicon-48.png?v=2" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <meta name="theme-color" content="#0a190c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,6 +25,7 @@
 <div class="wrap">
   <header>
     <div class="brand">
+      <svg class="app-icon" viewBox="0 0 1024 1024" role="img" aria-label="Meu Orçamento"><defs><linearGradient id="hil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6f27a"/><stop offset="1" stop-color="#7fd23a"/></linearGradient><linearGradient id="hig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdc7d"/><stop offset="1" stop-color="#f2a62c"/></linearGradient><linearGradient id="hit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ee8dc"/><stop offset="1" stop-color="#2fb5c6"/></linearGradient></defs><rect width="1024" height="1024" rx="228" fill="#000"/><g fill="none" stroke-width="108" stroke-linecap="round"><circle cx="512" cy="512" r="285" pathLength="360" stroke="url(#hil)" stroke-dasharray="130 230" transform="rotate(-74 512 512)"/><circle cx="512" cy="512" r="285" pathLength="360" stroke="url(#hig)" stroke-dasharray="78 282" transform="rotate(88 512 512)"/><circle cx="512" cy="512" r="285" pathLength="360" stroke="url(#hit)" stroke-dasharray="56 304" transform="rotate(198 512 512)"/></g></svg>
       <div><h1>Meu Orçamento</h1><p class="sub" id="sub"></p><p class="sync" id="sync"></p></div>
     </div>
     <section class="greet" id="greet" role="button" tabindex="0" title="Alterar meu nome" aria-label="Alterar meu nome">
@@ -147,12 +148,11 @@
       <h3>Cor</h3>
       <div class="swatches" id="swatches" role="radiogroup" aria-label="Cor do tema">
         <button type="button" class="sw" role="radio" data-a="verde" aria-checked="false"><i></i>Verde</button>
-        <button type="button" class="sw" role="radio" data-a="azul" aria-checked="false"><i></i>Azul</button>
-        <button type="button" class="sw" role="radio" data-a="roxo" aria-checked="false"><i></i>Roxo</button>
-        <button type="button" class="sw" role="radio" data-a="rosa" aria-checked="false"><i></i>Rosa</button>
-        <button type="button" class="sw" role="radio" data-a="laranja" aria-checked="false"><i></i>Laranja</button>
-        <button type="button" class="sw" role="radio" data-a="turquesa" aria-checked="false"><i></i>Turquesa</button>
         <button type="button" class="sw" role="radio" data-a="grafite" aria-checked="false"><i></i>Grafite</button>
+        <button type="button" class="sw" role="radio" data-a="areia" aria-checked="false"><i></i>Areia</button>
+        <button type="button" class="sw" role="radio" data-a="terracota" aria-checked="false"><i></i>Terracota</button>
+        <button type="button" class="sw" role="radio" data-a="marinho" aria-checked="false"><i></i>Marinho</button>
+        <button type="button" class="sw" role="radio" data-a="oliva" aria-checked="false"><i></i>Oliva</button>
       </div>
     </div>
 
