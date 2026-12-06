@@ -149,3 +149,6 @@ input[type=number]{-moz-appearance:textfield}
   header{grid-template-columns:1fr auto}
   header .greet{order:3;grid-column:1/-1}
 }
+
+.foot .install{display:flex;align-items:center;gap:8px;margin:0 auto 14px}
+.foot .install[hidden]{display:none}

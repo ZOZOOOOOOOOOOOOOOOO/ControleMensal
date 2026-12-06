@@ -41,3 +41,14 @@ Não abra os arquivos direto com `file://`, o login não funciona assim.
 - Os dados que já estavam salvos neste navegador são enviados para a conta no primeiro login.
 - Ao sair, os dados locais são apagados do aparelho (o tema é mantido), para que outra pessoa
   que entre no mesmo navegador não veja os seus números.
+
+## Instalar como app (PWA)
+
+O site já é instalável: tem ícone (`icons/`), `manifest.webmanifest` e `sw.js`.
+
+- **Chrome / Edge (computador)**: aparece o ícone de instalar na barra de endereço, à direita.
+  O botão "Instalar app" também surge no rodapé do site.
+- **Android (Chrome)**: menu ⋮ → "Instalar app".
+- **iPhone (Safari)**: Compartilhar → "Adicionar à Tela de Início".
+- Só funciona em **HTTPS** (Vercel/Netlify/Cloudflare já são) ou em `localhost`.
+- Para forçar a atualização do cache depois de mudanças grandes, troque `orcamento-shell-v2` em `sw.js`.
