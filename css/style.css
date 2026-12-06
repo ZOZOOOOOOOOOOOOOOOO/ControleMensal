@@ -152,3 +152,18 @@ input[type=number]{-moz-appearance:textfield}
 
 .foot .install{display:flex;align-items:center;gap:8px;margin:0 auto 14px}
 .foot .install[hidden]{display:none}
+
+.greet{cursor:pointer;border-radius:16px}
+.greet:focus-visible{outline:2px solid var(--text);outline-offset:6px}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-back{position:absolute;inset:0;background:rgba(3,14,5,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal-card{position:relative;width:100%;max-width:380px;padding:26px 22px 22px;animation:mpop .22s ease}
+.modal-card h2{text-transform:none;letter-spacing:-.01em;font-size:18px;font-weight:650;color:var(--text);margin:0 0 16px;display:block}
+.form-msg{margin:10px 8px 0;font-size:13px;color:var(--red)}
+.form-msg[hidden]{display:none}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.pill.solid{background:var(--accent);color:var(--onaccent);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 24px -12px rgba(0,0,0,.6)}
+.pill:disabled{opacity:.55;pointer-events:none}
+@keyframes mpop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.modal-card{animation:none}}

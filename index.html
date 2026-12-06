@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="auth-pending">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://oebgzurdihzkvgrjxvpd.supabase.co wss://oebgzurdihzkvgrjxvpd.supabase.co https://cdn.jsdelivr.net; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meu Orçamento</title>
 <meta name="description" content="Dashboard de orçamento mensal: entradas, gastos fixos, investimento e quanto você pode gastar.">
@@ -16,7 +19,6 @@
 <meta name="apple-mobile-web-app-title" content="Orçamento">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.className+=" auth-pending"</script>
 </head>
 <body>
 <div class="wrap">
@@ -24,8 +26,8 @@
     <div class="brand">
       <div><h1>Meu Orçamento</h1><p class="sub" id="sub"></p><p class="sync" id="sync"></p></div>
     </div>
-    <section class="greet" id="greet">
-      <svg id="gsvg" viewBox="0 0 700 140" role="img" aria-label="Saudação">
+    <section class="greet" id="greet" role="button" tabindex="0" title="Alterar meu nome" aria-label="Alterar meu nome">
+      <svg id="gsvg" viewBox="0 0 700 140" aria-hidden="true">
         <defs>
           <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--text);stop-opacity:.98"/><stop offset=".55" style="stop-color:var(--text);stop-opacity:.65"/><stop offset="1" style="stop-color:var(--text);stop-opacity:.4"/></linearGradient>
           <mask id="gm" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect id="gmr" class="gmr" x="0" y="0" width="700" height="140" fill="#fff"/></mask>
@@ -112,6 +114,19 @@
   </div>
   <div class="foot"><button class="pill install" id="install" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 12l6 6 6-6M5 21h14"/></svg>Instalar app</button>
   Seus dados ficam salvos na sua conta e sincronizados entre seus aparelhos.</div>
+</div>
+
+<div class="modal" id="nameModal" hidden>
+  <div class="modal-back" id="nameBack"></div>
+  <section class="card modal-card" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
+    <h2 id="nameTitle">Como quer ser chamado?</h2>
+    <div class="input"><input id="nameInput" type="text" maxlength="40" autocomplete="given-name" placeholder="Seu nome"></div>
+    <p class="form-msg" id="nameMsg" role="alert" hidden></p>
+    <div class="modal-actions">
+      <button type="button" class="pill" id="nameCancel">Cancelar</button>
+      <button type="button" class="pill solid" id="nameSave">Salvar</button>
+    </div>
+  </section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>

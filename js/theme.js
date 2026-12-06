@@ -1,0 +1,1 @@
+try{var s=JSON.parse(localStorage.getItem('orcamento_v2')||'{}');document.documentElement.setAttribute('data-theme',(s&&s.__theme)||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}

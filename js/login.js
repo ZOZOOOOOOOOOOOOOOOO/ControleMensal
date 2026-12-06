@@ -80,7 +80,7 @@
     if(m.indexOf('not confirmed')>=0||code==='email_not_confirmed')return 'Confirme seu e-mail antes de entrar. Procure o link na sua caixa de entrada (e no spam).';
     if(m.indexOf('already registered')>=0||code==='user_already_exists')return 'Este e-mail já tem uma conta. Tente entrar.';
     if(m.indexOf('rate limit')>=0||code==='over_email_send_rate_limit'||(err&&err.status===429))return 'Muitas tentativas seguidas. Aguarde um pouco e tente de novo.';
-    if(m.indexOf('password')>=0&&(m.indexOf('least')>=0||m.indexOf('short')>=0||code==='weak_password'))return 'A senha precisa ter pelo menos 6 caracteres.';
+    if(m.indexOf('password')>=0&&(m.indexOf('least')>=0||m.indexOf('short')>=0||code==='weak_password'))return 'A senha precisa ter pelo menos 8 caracteres.';
     if(m.indexOf('same')>=0&&m.indexOf('password')>=0)return 'A nova senha precisa ser diferente da anterior.';
     if(m.indexOf('failed to fetch')>=0||m.indexOf('network')>=0)return 'Sem conexão com o servidor. Verifique sua internet.';
     return 'Algo deu errado. Tente novamente.';
@@ -94,7 +94,7 @@
     var email=$('email').value.trim(),pass=$('pass').value,name=$('name').value.trim();
     msg('');
     if(mode!=='recovery'&&!validEmail(email)){msg('Digite um e-mail válido.');$('email').focus();return}
-    if(mode!=='forgot'&&pass.length<6){msg('A senha precisa ter pelo menos 6 caracteres.');$('pass').focus();return}
+    if(mode!=='forgot'&&pass.length<8){msg('A senha precisa ter pelo menos 8 caracteres.');$('pass').focus();return}
     lock(true);
     try{
       var r;

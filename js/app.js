@@ -190,7 +190,7 @@
     var h=new Date().getHours();
     var p=h>=5&&h<12?['Bom dia','Manhã']:h>=12&&h<18?['Boa tarde','Tarde']:['Boa noite','Noite'];
     var t=$('gtxt'),full=p[0]+(name?', '+name:'');t.textContent=full;
-    $('gsvg').setAttribute('aria-label',full);
+    $('greet').setAttribute('aria-label',full+'. Toque para alterar seu nome');
     function go(){
       var bb=t.getBBox(),pad=10,x=bb.x-pad,y=bb.y-pad,w=bb.width+pad*2,hh=bb.height+pad*2;
       $('gsvg').setAttribute('viewBox',x+' '+y+' '+w+' '+hh);
@@ -199,7 +199,6 @@
     }
     function run(){try{go()}catch(e){}}
     if(document.fonts&&document.fonts.load){document.fonts.load('64px "Homemade Apple"').then(run,run)}else{run()}
-    $('gsvg').addEventListener('click',run);
   }
   $('theme').addEventListener('click',function(){
     var t=isDark()?'light':'dark';
@@ -208,6 +207,34 @@
   });
   document.documentElement.setAttribute('data-theme',store.__theme||'dark');
   label();load();
+
+  /* ---------- alterar nome (clique na saudação) ---------- */
+  var userName='';
+  function nameMsg(t){var m=$('nameMsg');m.textContent=t||'';m.hidden=!t}
+  function openName(){
+    if(!userName&&!$('greet').getAttribute('data-ready'))return;
+    $('nameInput').value=userName;nameMsg('');$('nameModal').hidden=false;
+    setTimeout(function(){var i=$('nameInput');i.focus();i.select()},30);
+  }
+  function closeName(){$('nameModal').hidden=true;$('greet').focus()}
+  function saveName(){
+    var v=$('nameInput').value.replace(/[\u0000-\u001f\u007f]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
+    if(!v){nameMsg('Digite um nome.');return}
+    if(v===userName){closeName();return}
+    var b=$('nameSave');b.disabled=true;nameMsg('');
+    sb.auth.updateUser({data:{name:v}}).then(function(r){
+      b.disabled=false;
+      if(r.error){nameMsg('Não foi possível salvar. Verifique a conexão e tente de novo.');return}
+      userName=v;closeName();greet(userName);
+    },function(){b.disabled=false;nameMsg('Não foi possível salvar. Verifique a conexão e tente de novo.')});
+  }
+  $('greet').addEventListener('click',openName);
+  $('greet').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openName()}});
+  $('nameSave').addEventListener('click',saveName);
+  $('nameCancel').addEventListener('click',closeName);
+  $('nameBack').addEventListener('click',closeName);
+  $('nameInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();saveName()}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('nameModal').hidden)closeName()});
 
   /* ---------- login (Supabase) ---------- */
   $('logout').addEventListener('click',function(){logout()});
@@ -222,6 +249,6 @@
     var nm=String(md.name||md.full_name||(u.email||'').split('@')[0]||'').trim();
     nm=nm?nm.charAt(0).toUpperCase()+nm.slice(1):'';
     $('logout').title=u.email?('Sair ('+u.email+')'):'Sair';
-    greet(nm);initSync(s);
+    userName=nm;$('greet').setAttribute('data-ready','1');greet(nm);initSync(s);
   },toLogin);
 })();

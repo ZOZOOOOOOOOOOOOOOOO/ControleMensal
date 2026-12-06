@@ -52,3 +52,14 @@ O site já é instalável: tem ícone (`icons/`), `manifest.webmanifest` e `sw.j
 - **iPhone (Safari)**: Compartilhar → "Adicionar à Tela de Início".
 - Só funciona em **HTTPS** (Vercel/Netlify/Cloudflare já são) ou em `localhost`.
 - Para forçar a atualização do cache depois de mudanças grandes, troque `orcamento-shell-v2` em `sw.js`.
+
+## Segurança e aviso de "site perigoso"
+
+- Cabeçalhos de segurança já incluídos: `vercel.json` (Vercel) e `_headers` (Netlify / Cloudflare Pages).
+  Eles trazem CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy e Permissions-Policy.
+- As páginas também têm CSP por `<meta>` (vale em qualquer hospedagem) e `noindex`.
+- Não há scripts embutidos nas páginas; só carregam `js/*` do próprio site e a biblioteca do Supabase (jsDelivr, versão fixa).
+- Se aparecer o aviso vermelho do Chrome ("Site perigoso" / "Deceptive site"), peça a revisão:
+  1. https://safebrowsing.google.com/safebrowsing/report_error/ → informe o endereço do site.
+  2. Se tiver domínio próprio, cadastre-o no Google Search Console → **Segurança e ações manuais → Problemas de segurança** → **Solicitar revisão**.
+  3. Domínio próprio (ex.: `.com.br`) em vez de `*.vercel.app` / `*.netlify.app` reduz muito esse tipo de alarme falso em páginas de login.
