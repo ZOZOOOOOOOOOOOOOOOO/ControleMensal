@@ -8,12 +8,24 @@
   function $(id){return document.getElementById(id)}
   var remote=null,ready=false,applying=false,lastJson='',pushT=null,uid=null,chan=null,initT=null;
   function snap(){var o={};Object.keys(store).forEach(function(k){if(k.indexOf('__')<0)o[k]=store[k]});return JSON.stringify(o)}
-  function setSync(s){var el=$('sync');if(!el)return;el.setAttribute('data-s',s);el.textContent={ok:'Sincronizado',saving:'Salvando…',local:'Salvo só neste aparelho',err:'Sem conexão, tentando de novo'}[s]||''}
+  function setSync(s,detail){var el=$('sync');if(!el)return;el.setAttribute('data-s',s);el.title=detail||'';el.textContent=s==='err'&&detail?('Falha ao sincronizar: '+detail):({ok:'Sincronizado',saving:'Salvando…',local:'Salvo só neste aparelho',err:'Sem conexão, tentando de novo'}[s]||'')}
+  var failN=0;
+  function explain(e){
+    var m=String((e&&e.message)||e||'').toLowerCase(),c=String((e&&e.code)||''),st=e&&e.status;
+    if(m.indexOf('failed to fetch')>=0||m.indexOf('networkerror')>=0||m.indexOf('load failed')>=0||m.indexOf('network request')>=0)return '';
+    if(c==='PGRST205'||c==='42P01'||m.indexOf('schema cache')>=0||m.indexOf('does not exist')>=0)return 'tabela "orcamento" não encontrada no Supabase';
+    if(c==='42501'||st===401||st===403||m.indexOf('row-level security')>=0||m.indexOf('permission denied')>=0)return 'sem permissão (RLS)';
+    if(m.indexOf('jwt')>=0)return 'sessão inválida, saia e entre de novo';
+    if(m.indexOf('api key')>=0||m.indexOf('apikey')>=0)return 'chave do Supabase inválida';
+    return (e&&e.message)?String(e.message).slice(0,80):'erro desconhecido';
+  }
+  function failDelay(){failN++;return Math.min(5000*failN,60000)}
   function schedulePush(){
     if(!remote)return;setSync('saving');clearTimeout(pushT);
     pushT=setTimeout(function(){
-      remote.set({json:lastJson,t:store.__t}).then(function(){setSync('ok')},function(){
-        setSync('err');clearTimeout(pushT);pushT=setTimeout(schedulePush,5000);
+      remote.set({json:lastJson,t:store.__t}).then(function(){failN=0;setSync('ok')},function(e){
+        console.error('[sync] falha ao salvar:',e);
+        setSync('err',explain(e));clearTimeout(pushT);pushT=setTimeout(schedulePush,failDelay());
       });
     },700);
   }
@@ -42,7 +54,7 @@
     uid=session.user.id;
     (async function(){
       try{
-        var d=await fetchRemote();
+        var d=await fetchRemote();failN=0;
         if(d&&d.json){
           var r={};try{r=JSON.parse(d.json)}catch(e){}
           var rn=(d.t||0)>(store.__t||0);
@@ -65,7 +77,8 @@
         document.addEventListener('visibilitychange',function(){if(!document.hidden)pull()});
         window.addEventListener('online',pull);
       }catch(e){
-        setSync('err');clearTimeout(initT);initT=setTimeout(function(){initSync(session)},5000);
+        console.error('[sync] falha ao carregar:',e);
+        setSync('err',explain(e));clearTimeout(initT);initT=setTimeout(function(){initSync(session)},failDelay());
       }
     })();
   }
